@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farai Kepekepe | White-label AI agents and automation for agencies</title>
+<meta name="description" content="Hand me the AI agents, n8n workflows and full-stack builds your agency has sold. I deliver them production-ready, under your brand. Your first build is free.">
+<meta property="og:title" content="Your agency sells it. I build it.">
+<meta property="og:description" content="White-label AI agents, n8n workflows and full-stack builds for agencies. First build free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kepekepe.dev/">
+<meta property="og:image" content="https://kepekepe.dev/img/farai.webp">
+<link rel="canonical" href="https://kepekepe.dev/">
+<link rel="icon" type="image/webp" href="img/farai.webp">
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- CLARITY:START (visitor analytics, as on the previous site; see privacy policy) -->
+<script>
+(function (c, l, a, r, i, t, y) {
+	c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+	t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+	y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+})(window, document, 'clarity', 'script', 'wf1mblqal7');
+</script>
+<!-- CLARITY:END -->
+<style>
+/* ---------- Fonts: system Verdana for text (as before), JetBrains Mono for labels (stored in fonts/) ---------- */
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+
+/* ---------- Colours: the same pastel palette as the previous site ---------- */
+:root {
+	--lilac: #eaccff; --sky: #c2e9fb; --peach: #fad0c4; --mint: #d4f1f4;
+	--primary: #a87ffb; --secondary: #7fa6fb;
+	--violet: #8b5cf6; --blue: #3b82f6;
+	--ink: #1e1b4b; --ink-2: #312e81; --text: #374151; --muted: #5b6474; --faint: #94a3b8;
+	--glass: rgba(255, 255, 255, 0.55); --glass-line: rgba(255, 255, 255, 0.75);
+	--shadow: 0 10px 40px rgba(110, 100, 190, 0.18);
+	--grad: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+	--grad-text: linear-gradient(135deg, var(--violet) 0%, var(--blue) 100%);
+	--mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+	--sans: Verdana, Geneva, Tahoma, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--sans); color: var(--text); background: #f7f8fd; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: var(--ink-2); }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--mono); }
+.grad-text { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Header: logo and one button, nothing else ---------- */
+.top { position: absolute; inset: 0 0 auto 0; z-index: 20; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.logo span { color: var(--violet); }
+.top-cta { font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px; background: var(--grad); box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 112px 0 72px; background:
+	radial-gradient(60% 70% at 15% 20%, var(--lilac) 0%, transparent 70%),
+	radial-gradient(50% 60% at 85% 10%, var(--sky) 0%, transparent 70%),
+	radial-gradient(45% 55% at 60% 95%, var(--peach) 0%, transparent 70%), #f7f8fd; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+	background-image: linear-gradient(rgba(49, 46, 129, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(49, 46, 129, 0.06) 1px, transparent 1px);
+	background-size: 44px 44px; mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 80%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-2); }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+h1 { margin: 0; font-size: clamp(34px, 4.3vw, 54px); line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); }
+h1 .line { white-space: nowrap; }
+.sub { margin: 20px 0 0; max-width: 34em; font-size: 18px; line-height: 1.6; color: var(--text); }
+
+/* ---------- The form: two short steps ---------- */
+.apply { margin-top: 28px; max-width: 470px; padding: 22px; border-radius: 20px; background: rgba(255, 255, 255, 0.72); border: 1px solid var(--glass-line); box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.why { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.why b { color: var(--ink); }
+.steps { display: flex; gap: 6px; margin-bottom: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.steps span { flex: 1; padding-top: 6px; border-top: 3px solid #e3e1f3; }
+.steps span.on { border-color: var(--violet); color: var(--violet); }
+.field { margin-bottom: 10px; }
+.field label { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #d9d6ee; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #6b7280; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid rgba(139, 92, 246, 0.45); outline-offset: 1px; border-color: var(--violet); }
+.step-2 { display: none; }
+.apply.on-2 .step-1 { display: none; }
+.apply.on-2 .step-2 { display: block; }
+.cta { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 6px; padding: 14px 18px; border: 0; border-radius: 14px; cursor: pointer; background: var(--grad); color: #fff; font: inherit; font-weight: 700; font-size: 17px; text-decoration: none; text-align: center; box-shadow: 0 10px 26px rgba(139, 92, 246, 0.38); animation: breathe 3.2s ease-in-out infinite; }
+.cta small { font-weight: 400; font-size: 13px; opacity: 0.92; margin-top: 2px; }
+.cta:hover { filter: brightness(1.06); }
+@keyframes breathe { 0%, 100% { box-shadow: 0 10px 26px rgba(139, 92, 246, 0.38); } 50% { box-shadow: 0 10px 34px rgba(139, 92, 246, 0.62), 0 0 0 6px rgba(168, 127, 251, 0.14); } }
+.back { margin-top: 10px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 0; }
+.alt { margin: 12px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+.thanks { display: none; text-align: center; padding: 10px 4px; }
+.thanks h2 { margin: 0 0 6px; font-size: 22px; color: var(--ink); }
+.apply.sent form, .apply.sent .why, .apply.sent .steps { display: none; }
+.apply.sent .thanks { display: block; }
+
+/* ---------- Hero visual: a real delivered workflow, in depth layers ---------- */
+.stage { position: relative; perspective: 1200px; }
+.layer { will-change: transform; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.canvas { position: relative; aspect-ratio: 500 / 430; border-radius: 22px; overflow: hidden; background: rgba(18, 16, 40, 0.9); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 30px 70px -20px rgba(30, 27, 75, 0.55); }
+.canvas::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px); background-size: 18px 18px; }
+.bar { position: absolute; inset: 0 0 auto 0; height: 9%; display: flex; align-items: center; gap: 8px; padding: 0 4%; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono); font-size: clamp(9px, 1.15vw, 12px); color: #c9c5ee; }
+.bar i { width: 9px; height: 9px; border-radius: 50%; background: #3f3b63; }
+.bar .status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #86efac; }
+.bar .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.node { position: absolute; width: 39%; padding: 1.6% 2%; border-radius: 12px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; font-family: var(--mono); line-height: 1.25; }
+.node b { display: block; font-weight: 500; font-size: clamp(10px, 1.25vw, 13px); }
+.node small { display: block; font-size: clamp(8px, 1vw, 11px); color: #b9b4e4; }
+.node .tag { display: inline-block; margin-bottom: 3px; font-size: clamp(7px, 0.85vw, 9px); letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; }
+.node.fallback { border-style: dashed; opacity: 0.85; }
+.chips { position: absolute; left: -4%; bottom: -5%; display: flex; flex-wrap: wrap; gap: 6px; max-width: 80%; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: #fff; box-shadow: 0 8px 22px rgba(30, 27, 75, 0.18); font-family: var(--mono); font-size: 12px; color: var(--ink); }
+.chip svg { width: 14px; height: 14px; color: #16a34a; }
+.badge { position: absolute; right: -4%; top: -6%; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #fff; box-shadow: 0 12px 28px rgba(30, 27, 75, 0.2); }
+.badge img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.badge span { font-size: 12px; line-height: 1.3; color: var(--muted); }
+.badge b { display: block; font-size: 13px; color: var(--ink); }
+
+/* ---------- Below the fold: the three objections ---------- */
+section { padding: 84px 0; }
+.kicker { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--violet); }
+h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.objections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+.obj { padding: 26px; border-radius: 18px; background: #fff; border: 1px solid #ebe8f8; box-shadow: 0 6px 24px rgba(110, 100, 190, 0.08); }
+.obj .n { font-family: var(--mono); font-size: 12px; color: var(--violet); }
+.obj h3 { margin: 8px 0 10px; font-size: 18px; line-height: 1.35; color: var(--ink); }
+.obj p { margin: 0; font-size: 15px; color: var(--text); }
+
+/* ---------- Proof ---------- */
+.proof { background: linear-gradient(180deg, #f7f8fd 0%, #f1eefc 100%); }
+.quote { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; margin: 32px 0 0; padding: 30px; border-radius: 20px; background: #fff; border: 1px solid #ebe8f8; box-shadow: var(--shadow); }
+.quote img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.quote blockquote { margin: 0; font-family: Georgia, serif; font-size: 19px; line-height: 1.55; color: var(--ink); }
+.quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 14px; color: var(--muted); }
+.quote cite b { color: var(--ink); }
+.stars { color: #f59e0b; letter-spacing: 2px; }
+.builds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+.build { display: flex; flex-direction: column; padding: 24px; border-radius: 18px; background: #fff; border: 1px solid #ebe8f8; }
+.build .type { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); }
+.build h3 { margin: 8px 0 8px; font-size: 17px; line-height: 1.35; color: var(--ink); }
+.build p { margin: 0 0 12px; font-size: 14px; }
+.build .flow { margin: auto 0 12px; padding: 10px 12px; border-radius: 10px; background: #f5f3ff; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
+.build a { font-size: 14px; font-weight: 700; color: var(--violet); text-decoration: none; }
+.extra { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+
+/* ---------- Closing call to action ---------- */
+.close { text-align: center; }
+.close h2 { max-width: 18em; margin: 0 auto; }
+.close p { margin: 14px auto 26px; max-width: 34em; color: var(--muted); }
+.close .cta { display: inline-flex; width: auto; padding: 14px 30px; }
+
+/* ---------- Footer: contact and legal ---------- */
+footer { padding: 30px 0 40px; border-top: 1px solid #e7e4f6; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+footer a { color: var(--muted); }
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 920px) {
+	.hero .wrap { grid-template-columns: 1fr; gap: 64px; }
+	.stage { max-width: 520px; margin: 0 auto; width: 100%; }
+	.objections, .builds { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+	.wrap { padding: 0 16px; }
+	.top-cta { padding: 9px 14px; font-size: 13px; }
+	.hero { padding: 96px 0 64px; }
+	.sub { font-size: 16px; }
+	.apply { padding: 18px; }
+	.badge { right: 2%; top: -8%; }
+	.badge span { display: none; }
+	.chips { position: relative; left: auto; bottom: auto; max-width: 100%; margin-top: 12px; justify-content: center; }
+	.chip { font-size: 11px; padding: 6px 9px; }
+	.node small { display: none; }
+	section { padding: 64px 0; }
+	.quote { grid-template-columns: 1fr; padding: 22px; }
+	.quote blockquote { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.cta { animation: none; }
+	.layer { transition: none; }
+	.js .reveal { opacity: 1; transform: none; transition: none; }
+	.pulse { display: none; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className = 'js';</script>
+
+<header class="top">
+	<div class="wrap">
+		<a class="logo" href="./">kepekepe<span>.dev</span></a>
+		<a class="top-cta" href="#apply">Get your first build free</a>
+	</div>
+</header>
+
+<main>
+	<!-- ===== Hero: headline, sub-headline, form, proof image ===== -->
+	<section class="hero">
+		<div class="wrap">
+			<div>
+				<p class="eyebrow"><i></i>White-label build partner for agencies</p>
+				<h1><span class="line">Your agency sells it.</span><br><span class="line grad-text">I build it.</span></h1>
+				<p class="sub">Hand me the AI agents, n8n workflows and full-stack builds you have already sold. I deliver them production-ready, under your brand, so you clear the backlog without hiring.</p>
+
+				<div class="apply" id="apply">
+					<p class="why"><b>Your first build is free.</b> Tell me where to send your scoped plan and timeline.</p>
+					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. The build</span></div>
+					<!-- Messages go to farai@kepekepe.dev through FormSubmit (formsubmit.co). The first ever message triggers a one-time confirmation email. -->
+					<form action="https://formsubmit.co/farai@kepekepe.dev" method="POST" novalidate>
+						<input type="hidden" name="_subject" value="New build brief from kepekepe.dev">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_next" value="https://kepekepe.dev/?sent=1#apply">
+						<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none;">
+						<div class="step-1">
+							<div class="field"><label for="f-name">Your name</label><input id="f-name" name="Name" autocomplete="name" required placeholder="Jane Smith"></div>
+							<div class="field"><label for="f-email">Work email</label><input id="f-email" name="Email" type="email" autocomplete="email" required placeholder="jane@youragency.com"></div>
+							<div class="field"><label for="f-site">Agency website</label><input id="f-site" name="Agency website" type="text" inputmode="url" autocomplete="url" required placeholder="youragency.com"></div>
+							<button class="cta" type="button" data-next>Get my first build free<small>Next: describe the build in a few lines</small></button>
+						</div>
+						<div class="step-2">
+							<div class="field"><label for="f-type">What needs building?</label>
+								<select id="f-type" name="Build type" required>
+									<option value="">Choose one</option>
+									<option>AI agent</option>
+									<option>n8n or Make workflow</option>
+									<option>Full-stack app</option>
+									<option>Spreadsheet or Apps Script system</option>
+									<option>Not sure yet</option>
+								</select></div>
+							<div class="field"><label for="f-brief">The brief</label><textarea id="f-brief" name="Brief" required placeholder="A few lines is enough. A Loom, doc or spreadsheet link works too."></textarea></div>
+							<div class="field"><label for="f-when">When do you need it?</label>
+								<select id="f-when" name="Timeline" required>
+									<option value="">Choose one</option>
+									<option>This week</option>
+									<option>Within a month</option>
+									<option>Next quarter</option>
+									<option>Just exploring</option>
+								</select></div>
+							<button class="cta" type="submit">Send brief, claim my free build<small>You get a scoped plan and timeline back</small></button>
+							<button class="back" type="button" data-back>&larr; Back</button>
+						</div>
+					</form>
+					<div class="thanks" role="status">
+						<h2>Brief received.</h2>
+						<p>I will reply to your work email with a scoped plan and timeline for your free first build.</p>
+					</div>
+					<p class="alt">Prefer to talk first? <a href="https://calendly.com/fckepekepe/30min" target="_blank" rel="noopener">Book a 30-minute call</a></p>
+				</div>
+			</div>
+
+			<!-- Proof image: a real delivered workflow (the Upwork job-evaluation agent from the portfolio), drawn in depth layers. -->
+			<div class="stage" aria-label="Example of a delivered build: an AI agent workflow that reads new job emails, scores them with an AI model, logs them and sends an alert">
+				<div class="layer" data-depth="0.6">
+					<div class="canvas">
+						<div class="bar"><i></i><i></i><i></i><span>job-evaluation-agent</span><span class="status">Delivered</span></div>
+						<svg class="wires" aria-hidden="true">
+							<defs>
+								<linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="0"><stop offset="0" stop-color="#a87ffb"/><stop offset="1" stop-color="#7fa6fb"/></linearGradient>
+								<filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+							</defs>
+							<path id="w1" fill="none" stroke="url(#wire)" stroke-width="2"/>
+							<path id="w2" fill="none" stroke="#6d6a96" stroke-width="1.5" stroke-dasharray="4 5"/>
+							<path id="w3" fill="none" stroke="url(#wire)" stroke-width="2"/>
+							<path id="w4" fill="none" stroke="url(#wire)" stroke-width="2"/>
+							<circle class="pulse" r="4" fill="#fff" filter="url(#glow)"><animateMotion dur="4.5s" repeatCount="indefinite" keyTimes="0;0.22;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#w1"/></animateMotion></circle>
+							<circle class="pulse" r="4" fill="#fff" filter="url(#glow)"><animateMotion dur="4.5s" repeatCount="indefinite" begin="1s" keyTimes="0;0.3;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#w3"/></animateMotion></circle>
+							<circle class="pulse" r="4" fill="#fff" filter="url(#glow)"><animateMotion dur="4.5s" repeatCount="indefinite" begin="2.4s" keyTimes="0;0.22;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#w4"/></animateMotion></circle>
+						</svg>
+						<!-- The connecting lines are drawn by the script at the end of the page, from wherever these boxes sit. -->
+						<div class="node" id="n-gmail" style="left: 5%; top: 15%;"><span class="tag">Trigger</span><b>Gmail</b><small>New job email</small></div>
+						<div class="node" id="n-llm" style="left: 56%; top: 15%;"><span class="tag">AI model</span><b>LLM evaluator</b><small>Scores, drafts proposal</small></div>
+						<div class="node fallback" id="n-groq" style="left: 56%; top: 42%;"><span class="tag">Failover</span><b>Groq</b><small>If the main model fails</small></div>
+						<div class="node" id="n-sheets" style="left: 5%; top: 64%;"><span class="tag">Log</span><b>Google Sheets</b><small>Priority, audit trail</small></div>
+						<div class="node" id="n-tg" style="left: 56%; top: 72%;"><span class="tag">Alert</span><b>Telegram</b><small>Instant notification</small></div>
+					</div>
+				</div>
+				<div class="layer badge" data-depth="1.4">
+					<picture><source type="image/avif" srcset="img/farai.avif"><img src="img/farai.webp" width="320" height="320" alt="Farai Kepekepe"></picture>
+					<span><b>Built by Farai</b>Shipped under your brand</span>
+				</div>
+				<div class="layer chips" data-depth="1.1">
+					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Error handling</span>
+					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Audit trail</span>
+					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documented handover</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== The three biggest objections, most common first ===== -->
+	<section>
+		<div class="wrap">
+			<p class="kicker reveal">Before you send a brief</p>
+			<h2 class="reveal">The three questions agencies ask first.</h2>
+			<div class="objections">
+				<div class="obj reveal">
+					<span class="n">01</span>
+					<h3>What if the build is not good enough?</h3>
+					<p>Your first project is free, so you judge the build, the documentation and the communication before any money changes hands. Every system ships with error handling, idempotency and audit trails, not a fragile prototype.</p>
+				</div>
+				<div class="obj reveal">
+					<span class="n">02</span>
+					<h3>Will my client find out, or will you go around me?</h3>
+					<p>Your clients never know I exist. I work under your brand and stay behind the scenes. You own the client relationship, the deliverable and the credit.</p>
+				</div>
+				<div class="obj reveal">
+					<span class="n">03</span>
+					<h3>Will I end up managing you?</h3>
+					<p>Send the brief however is easiest: a doc, a Loom, a messy spreadsheet. You get a scoped plan, working checkpoints and a documented handover. I am on GMT+2, with strong overlap with UK and US East Coast hours.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== Proof ===== -->
+	<section class="proof">
+		<div class="wrap">
+			<p class="kicker reveal">Proof</p>
+			<h2 class="reveal">Verified by the people who paid for the work.</h2>
+			<figure class="quote reveal">
+				<picture><source type="image/avif" srcset="img/girish.avif"><img src="img/girish.webp" width="160" height="160" alt="Girish Ramjuttun" loading="lazy"></picture>
+				<div>
+					<blockquote>"Farai went above and beyond on this project... through a strong growth mindset and openness to learning, he quickly grasped the technicalities and delivered an excellent solution. His competency is beyond reproach, and combined with a strong focus on delighting the customer, he delivered more than what we asked for. Highly recommended."</blockquote>
+					<cite><b>Girish Ramjuttun</b>, CEO and Co-Founder, Passage Export Group, Melbourne and Mauritius &middot; <span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Upwork</cite>
+				</div>
+			</figure>
+			<div class="builds">
+				<article class="build reveal">
+					<span class="type">AI agent</span>
+					<h3>Inbound job evaluation and proposal agent</h3>
+					<p>Reads, scores and drafts proposals for inbound jobs, then flags the best ones. Zero manual triage.</p>
+					<div class="flow">n8n → Gmail → dual LLM (+ Groq failover) → Sheets → Telegram</div>
+					<a href="https://youtu.be/5Jo5vj2YKD4" target="_blank" rel="noopener">Watch the walkthrough →</a>
+				</article>
+				<article class="build reveal">
+					<span class="type">Payment automation</span>
+					<h3>Idempotent payment processing pipeline</h3>
+					<p>Exactly-once invoicing, receipts and ledger reconciliation, with no duplicates when a step retries.</p>
+					<div class="flow">n8n → Stripe API → Airtable ledger → Sheets + Drive → SMTP</div>
+					<a href="https://youtu.be/YztjwKBV_UY" target="_blank" rel="noopener">Watch the walkthrough →</a>
+				</article>
+				<article class="build reveal">
+					<span class="type">Full-stack app</span>
+					<h3>Compliance-grade healthcare app with API sync</h3>
+					<p>Patient records with field-level encryption, secure sign-in, audit logging and FHIR R4 synchronisation.</p>
+					<div class="flow">React → ASP.NET Core 8 → SQL Server → Azure FHIR R4</div>
+					<a href="https://youtu.be/UbPlYk0WbuQ" target="_blank" rel="noopener">Watch the walkthrough →</a>
+				</article>
+			</div>
+			<p class="extra reveal">Also: 1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021 (<a href="https://forumonline.unam.edu.na/first-ai-start-up-pitch-empowers-innovative-entrepreneurs/" target="_blank" rel="noopener">article</a>). Built with tools you already use: Claude, n8n, Google Sheets and Apps Script, React, ASP.NET Core, Docker.</p>
+		</div>
+	</section>
+
+	<!-- ===== Closing call to action ===== -->
+	<section class="close">
+		<div class="wrap">
+			<h2 class="reveal">Your next operational bottleneck is already solved in my head.</h2>
+			<p class="reveal">Send the brief. The first project is free. You judge the quality. If it works, we keep going.</p>
+			<a class="cta reveal" href="#apply">Get my first build free<small>Two short steps, under a minute</small></a>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>&copy; <span class="js-year">2026</span> Farai Kepekepe</span>
+		<nav aria-label="Contact and legal">
+			<a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a>
+			<a href="https://www.linkedin.com/in/keps/" target="_blank" rel="noopener">LinkedIn</a>
+			<a href="https://www.upwork.com/freelancers/kepekepe" target="_blank" rel="noopener">Upwork</a>
+			<a href="privacy/">Privacy policy</a>
+			<a href="terms/">Terms</a>
+		</nav>
+	</div>
+</footer>
+
+<script>
+(function () {
+	'use strict';
+	/* Year in the footer, from the visitor's device. */
+	document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+	/* Two-step form: step 1 must be valid before step 2 opens. */
+	var box = document.getElementById('apply');
+	var form = box.querySelector('form');
+	var bar2 = box.querySelector('.steps .s2');
+	var valid = function (sel) {
+		var ok = true;
+		box.querySelectorAll(sel + ' [required]').forEach(function (f) { if (ok && !f.checkValidity()) { f.reportValidity(); ok = false; } });
+		return ok;
+	};
+	box.querySelector('[data-next]').addEventListener('click', function () {
+		if (!valid('.step-1')) return;
+		box.classList.add('on-2'); bar2.classList.add('on');
+		document.getElementById('f-type').focus();
+	});
+	box.querySelector('[data-back]').addEventListener('click', function () {
+		box.classList.remove('on-2'); bar2.classList.remove('on');
+	});
+	form.addEventListener('submit', function (e) { if (!valid('.step-2')) e.preventDefault(); });
+	form.querySelectorAll('.step-1 input').forEach(function (f) {
+		f.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); box.querySelector('[data-next]').click(); } });
+	});
+	if (/[?&]sent=1/.test(location.search)) box.classList.add('sent');
+
+	/* Hero workflow: draw each connecting line from the edges of the boxes it joins, so it fits at any screen width. */
+	var canvas = document.querySelector('.canvas');
+	var wire = function () {
+		var c = canvas.getBoundingClientRect();
+		var r = function (id) { var b = document.getElementById(id).getBoundingClientRect(); return { l: b.left - c.left, t: b.top - c.top, r: b.right - c.left, b: b.bottom - c.top, w: b.width, h: b.height }; };
+		var g = r('n-gmail'), m = r('n-llm'), q = r('n-groq'), s = r('n-sheets'), t = r('n-tg');
+		var set = function (id, d) { document.getElementById(id).setAttribute('d', d); };
+		var dx = (m.l - g.r) / 2;
+		set('w1', 'M' + g.r + ' ' + (g.t + g.h / 2) + ' C' + (g.r + dx) + ' ' + (g.t + g.h / 2) + ',' + (m.l - dx) + ' ' + (m.t + m.h / 2) + ',' + m.l + ' ' + (m.t + m.h / 2));
+		set('w2', 'M' + (m.l + m.w * 0.75) + ' ' + m.b + ' L' + (m.l + m.w * 0.75) + ' ' + q.t);
+		var x0 = m.l, y0 = m.t + m.h * 0.75, x1 = s.l + s.w / 2, y1 = s.t;
+		set('w3', 'M' + x0 + ' ' + y0 + ' C' + (x1 + (x0 - x1) * 0.25) + ' ' + y0 + ',' + x1 + ' ' + (y0 + (y1 - y0) * 0.4) + ',' + x1 + ' ' + y1);
+		var ex = (t.l - s.r) / 2;
+		set('w4', 'M' + s.r + ' ' + (s.t + s.h / 2) + ' C' + (s.r + ex) + ' ' + (s.t + s.h / 2) + ',' + (t.l - ex) + ' ' + (t.t + t.h / 2) + ',' + t.l + ' ' + (t.t + t.h / 2));
+		document.getElementById('wire').setAttribute('x2', c.width);
+	};
+	wire();
+	if ('ResizeObserver' in window) new ResizeObserver(wire).observe(canvas); else window.addEventListener('resize', wire);
+
+	var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	/* Content rises in as it scrolls into view. */
+	var items = document.querySelectorAll('.reveal');
+	if ('IntersectionObserver' in window && !still) {
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+		}, { rootMargin: '0px 0px -8% 0px' });
+		items.forEach(function (el) { io.observe(el); });
+	} else items.forEach(function (el) { el.classList.add('in'); });
+
+	/* Hero depth: the workflow, the badge and the chips sit on separate layers that move at different
+	   rates with the mouse (computers) and with scrolling (all devices). Idea taken from scroll-craft. */
+	if (still) return;
+	var layers = Array.prototype.slice.call(document.querySelectorAll('.layer'));
+	var mx = 0, my = 0, sy = 0, raf = 0;
+	var paint = function () {
+		raf = 0;
+		layers.forEach(function (l) {
+			var d = parseFloat(l.getAttribute('data-depth')) || 1;
+			l.style.transform = 'translate3d(' + (mx * 10 * d).toFixed(1) + 'px,' + (my * 10 * d - sy * 0.06 * d).toFixed(1) + 'px,0)' +
+				(l.querySelector('.canvas') ? ' rotateY(' + (mx * 5).toFixed(2) + 'deg) rotateX(' + (-my * 4).toFixed(2) + 'deg)' : '');
+		});
+	};
+	var ask = function () { if (!raf) raf = requestAnimationFrame(paint); };
+	if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+		window.addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; ask(); }, { passive: true });
+	}
+	window.addEventListener('scroll', function () { sy = Math.min(scrollY, innerHeight); ask(); }, { passive: true });
+})();
+</script>
+</body>
+</html>
