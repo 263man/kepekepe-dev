@@ -1,0 +1,24 @@
+# Farai Kepekepe
+
+> Software engineer in Bulawayo, Zimbabwe. Engineering and delivery lead at Build My System. Writes field notes on shipping software when AI writes most of the code. Not taking on independent client projects; open to roles, partnerships, speaking and writing.
+
+Key facts:
+
+- Role: engineering and delivery lead at Build My System (Build Suite LLC, trading as Build with Jeremy and Build My System). Has worked with Build with Jeremy since July 2026.
+- Location: Bulawayo, Zimbabwe. Time zone: Central Africa Time (GMT+2).
+- Works on: AI agents, workflow automation (n8n), full-stack web applications (React, ASP.NET Core, SQL Server), and testing and reviewing AI-written code.
+- Approach: AI builds the system; he works across the line between the system and the business, in four steps: see the real problem, set the target and limits, check what the machine built, own the result.
+- Recognition: 1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021. 5.0 client rating on Upwork.
+- Contact: farai@kepekepe.dev, or LinkedIn: https://www.linkedin.com/in/keps/
+- He speaks only for himself. His views are not those of Build My System, Build with Jeremy or Jeremy Pittman.
+
+## Pages
+
+- [Profile](https://kepekepe.dev/about/): full background, how he works, selected past builds with walkthrough videos, client review, recognition, contact.
+- [Field notes](https://kepekepe.dev/notes/): his notes on delivering software when AI writes the code.
+- [Home](https://kepekepe.dev/): short visual summary and email sign-up for the field notes.
+
+## Optional
+
+- [Privacy policy](https://kepekepe.dev/privacy/)
+- [Terms](https://kepekepe.dev/terms/)

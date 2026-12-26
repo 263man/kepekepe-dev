@@ -1,0 +1,6 @@
+# Everyone, including AI search and assistant crawlers, may read the whole site.
+User-agent: *
+Allow: /
+Disallow: /notes/_template/
+
+Sitemap: https://kepekepe.dev/sitemap.xml
