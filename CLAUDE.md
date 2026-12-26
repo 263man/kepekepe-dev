@@ -1,16 +1,18 @@
 # kepekepe.dev
 
-Farai Kepekepe's personal site: who he is, his current role, and a sign-up for his free field notes (notes and videos on delivering software when AI writes the code). A static site hosted free on GitHub Pages. It sells no services.
+Farai Kepekepe's personal site. The one offer is a free weekly breakdown for owners of service businesses and agencies: each issue takes one job a team still does by hand and shows the simple system that takes it off their plate. A static site hosted free on GitHub Pages. It sells no services.
+
+Copy rules from Farai: lead with outcomes (hours back, jobs handled), not with AI. AI is a supporting point ("I build fast with the best AI tools"), never the headline. Every section must follow on from the one before: outcome, what a breakdown does, what you get, who writes it, quick answers, close.
 
 The site has two layers, on purpose:
 
 1. For people: the home page. Visual first, very little text. Farai asked for this explicitly; keep it that way and put detail on the profile page instead.
-2. For AI assistants and search engines: the profile page (`about/`), the field notes (`notes/`), `llms.txt`, `robots.txt`, `sitemap.xml` and the structured data (JSON-LD, a block of machine-readable facts) in each page's head. AI tools that look for people read text, not pictures, so every fact a machine should know lives in plain text here.
+2. For AI assistants and search engines: the profile page (`about/`), the breakdowns (`notes/`), `llms.txt`, `robots.txt`, `sitemap.xml` and the structured data (JSON-LD, a block of machine-readable facts) in each page's head. AI tools that look for people read text, not pictures, so every fact a machine should know lives in plain text here.
 
 ## Ground rules
 
 - Edit the HTML files directly. There is no build step and no framework. Committing to `main` publishes the site: the workflow in `.github/workflows/pages.yml` deploys it to GitHub Pages in about a minute.
-- The page follows Alex Hormozi's landing-page rules: one offer (the free field notes), one form, three objections, proof. Anything that does not raise the share of the right visitors who subscribe stays off the page.
+- The page follows Alex Hormozi's landing-page rules: one offer (the free weekly breakdown), one form, three objections, proof. Anything that does not raise the share of the right visitors who subscribe stays off the page.
 - Contract rules. Farai works for Build Suite LLC (trading as Build with Jeremy and Build My System) under a contractor agreement from 1 January 2027; section 2.6 covers his own content and section 2.5 his outside work. This site must keep to them:
   1. Never name or hint at any Company client, and never show client data, client work, or screens or code from Build Suite or another Company system unless Jeremy has approved it in writing first.
   2. His title is "engineering and delivery lead at Build My System" (from SOW-001). Describe the relationship accurately and no further.
@@ -26,23 +28,23 @@ The site has two layers, on purpose:
 - `index.html`: the home page. Styles and the page's own script are inside it.
 - `js/scrollcraft.js`: the scroll effects engine (MIT licence, by Nate Herk, from github.com/nateherkai/scroll-craft), copied unchanged from the Sculpt Gym site. Do not edit.
 - `about/index.html`: the full text profile, with an FAQ. The facts on it must match `llms.txt` and the JSON-LD on the home page; change all three together.
-- `notes/`: the field notes. `notes/index.html` lists them; `notes/_template/` is the page to copy for each new note (the steps are in a comment at the top of `notes/index.html`). Every video should get a note with its tidied transcript, so machines can read what the video says.
+- `notes/`: the published breakdowns. `notes/index.html` lists them; `notes/_template/` is the page to copy for each new note (the steps are in a comment at the top of `notes/index.html`). Every video should get a note with its tidied transcript, so machines can read what the video says.
 - `llms.txt`: a short plain-text summary for AI assistants, with links to the main pages.
 - `robots.txt` and `sitemap.xml`: tell crawlers, including AI ones, that they may read everything, and list the pages. Add each new note to the sitemap.
 - `img/og.jpg`: the picture shown when the link is shared on LinkedIn, WhatsApp and similar.
 - `privacy/index.html` and `terms/index.html`: the legal pages linked from the footer. They are plain starting points, not legal advice.
-- `img/`: the two portraits, each as `.avif` (used first) and `.webp` (fallback).
+- `img/`: the two portraits and the University of Namibia award poster (`unam`), each as `.avif` (used first) and `.webp` (fallback).
 - `fonts/`: JetBrains Mono, used for small labels (OFL licence alongside). Body text uses the system's Verdana.
 
 ## Where things are in index.html
 
 1. Microsoft Clarity visitor analytics: between `CLARITY:START` and `CLARITY:END` in the head. The privacy page mentions it; remove both together.
-2. Hero: title line, headline, one-line sub-headline and the two-step sign-up form (`id="apply"`). Sign-ups go to farai@kepekepe.dev through FormSubmit (formsubmit.co); the very first message triggers a confirmation email that must be clicked once. Farai keeps the list himself; anyone who replies "stop" is removed.
-3. Hero picture: `.stage`, a drawn workflow of one of Farai's own agents (not Company or client work). The script at the end draws the connecting lines from wherever the boxes sit, so boxes can move without redrawing anything.
-4. The boundary (`.boundary`): a pinned scene. The page holds still while scrolling lights up four crossings (See, Set, Check, Own) over the line between reality and the system. Each crossing has its own `--at` value, the point in the scroll where it lights.
-5. Proof: Girish Ramjuttun's testimonial (shortened), three fact tiles, and three build tiles from before the Build Suite work, each with a moving pipeline picture and a link to its walkthrough video.
-6. What lands in your inbox (`.promise`): the three objections to subscribing, as icon tiles.
-7. Closing call to action and the footer, which carries the "views are my own" line (`.own-views`). The footer year fills itself in (`.js-year`).
+2. Hero: title line, outcome headline ("Win back hours every week. Without hiring anyone."), who it is for, and the two-step sign-up form (`id="apply"`). Step 2 asks which job eats most of their week, which doubles as topic ideas. Sign-ups go to Farai's inbox through FormSubmit (formsubmit.co); the very first message triggers a confirmation email that must be clicked once. Farai keeps the list himself; anyone who replies "stop" is removed.
+3. Hero picture: `.stage`, a drawn workflow of one of Farai's own agents (not Company or client work), labelled with outcomes. The script at the end draws the connecting lines from wherever the boxes sit.
+4. Before and after (`.ba`): a pinned scene. The page holds still while four jobs done by hand flip, one by one, to handled. Each row has its own `--at` value, the point in the scroll where it flips.
+5. What you get (`.get`): the three parts of every breakdown (time sink, system, safety net) and the terms strip (free, weekly, no pitch, leave any time). "One email a week" is a promise: keep it.
+6. Who writes it (`.proof`): Farai's role card, the award poster with its caption, Girish Ramjuttun's review with the stars, and three build tiles (from before the Build Suite work) with walkthrough videos.
+7. Three quick answers (`.faq`), the closing call to action, and the footer, which carries the "views are my own" line (`.own-views`). The footer year fills itself in (`.js-year`).
 
 ## Motion
 
