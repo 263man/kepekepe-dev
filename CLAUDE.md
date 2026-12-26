@@ -1,8 +1,8 @@
 # kepekepe.dev
 
-Farai Kepekepe's personal site. The one offer is a free weekly breakdown for owners of service businesses and agencies: each issue takes one job a team still does by hand and shows the simple system that takes it off their plate. A static site hosted free on GitHub Pages. It sells no services.
+Farai Kepekepe's personal site. The one offer is a free weekly email for business owners: each issue takes one job a team still does by hand and shows how to hand it to a computer (the job, the fix, the exact steps). A static site hosted free on GitHub Pages. It sells no services.
 
-Copy rules from Farai: lead with outcomes (hours back, jobs handled), not with AI. AI is a supporting point ("I build fast with the best AI tools"), never the headline. Every section must follow on from the one before: outcome, what a breakdown does, what you get, who writes it, quick answers, close.
+Copy rules from Farai: the simplest words possible, short first-principles sentences in Hormozi's style ("There are only 3 ways to grow a business"). Every section answers one of three questions: what am I offering, why is it valuable, what exactly will I do. Lead with outcomes, not with AI; AI is a supporting point ("I use the best AI tools to build fast"), never the headline. Page order: problem and offer, why it pays, what it looks like, what you get, why listen to me, quick answers, close.
 
 The site has two layers, on purpose:
 
@@ -12,7 +12,7 @@ The site has two layers, on purpose:
 ## Ground rules
 
 - Edit the HTML files directly. There is no build step and no framework. Committing to `main` publishes the site: the workflow in `.github/workflows/pages.yml` deploys it to GitHub Pages in about a minute.
-- The page follows Alex Hormozi's landing-page rules: one offer (the free weekly breakdown), one form, three objections, proof. Anything that does not raise the share of the right visitors who subscribe stays off the page.
+- The page follows Alex Hormozi's landing-page rules: one offer (the free weekly email), one form, three objections, proof. Anything that does not raise the share of the right visitors who subscribe stays off the page.
 - Contract rules. Farai works for Build Suite LLC (trading as Build with Jeremy and Build My System) under a contractor agreement from 1 January 2027; section 2.6 covers his own content and section 2.5 his outside work. This site must keep to them:
   1. Never name or hint at any Company client, and never show client data, client work, or screens or code from Build Suite or another Company system unless Jeremy has approved it in writing first.
   2. His title is "engineering and delivery lead at Build My System" (from SOW-001). Describe the relationship accurately and no further.
@@ -39,12 +39,13 @@ The site has two layers, on purpose:
 ## Where things are in index.html
 
 1. Microsoft Clarity visitor analytics: between `CLARITY:START` and `CLARITY:END` in the head. The privacy page mentions it; remove both together.
-2. Hero: title line, outcome headline ("Win back hours every week. Without hiring anyone."), who it is for, and the two-step sign-up form (`id="apply"`). Step 2 asks which job eats most of their week, which doubles as topic ideas. Sign-ups go to Farai's inbox through FormSubmit (formsubmit.co); the very first message triggers a confirmation email that must be clicked once. Farai keeps the list himself; anyone who replies "stop" is removed.
-3. Hero picture: `.stage`, a drawn workflow of one of Farai's own agents (not Company or client work), labelled with outcomes. The script at the end draws the connecting lines from wherever the boxes sit.
-4. Before and after (`.ba`): a pinned scene. The page holds still while four jobs done by hand flip, one by one, to handled. Each row has its own `--at` value, the point in the scroll where it flips.
-5. What you get (`.get`): the three parts of every breakdown (time sink, system, safety net) and the terms strip (free, weekly, no pitch, leave any time). "One email a week" is a promise: keep it.
-6. Who writes it (`.proof`): Farai's role card, the award poster with its caption, Girish Ramjuttun's review with the stars, and three build tiles (from before the Build Suite work) with walkthrough videos.
-7. Three quick answers (`.faq`), the closing call to action, and the footer, which carries the "views are my own" line (`.own-views`). The footer year fills itself in (`.js-year`).
+2. Hero: the problem ("Your team wastes hours on work a computer can do."), the offer in one line, and the two-step sign-up form (`id="apply"`). Step 2 asks which job eats most of their week, which doubles as topic ideas. Sign-ups go to Farai's inbox through FormSubmit (formsubmit.co); the very first message triggers a confirmation email that must be clicked once. Farai keeps the list himself; anyone who replies "stop" is removed.
+3. Hero picture: `.stage`, a drawn workflow of one of Farai's own agents (not Company or client work), labelled in plain words. The script at the end draws the connecting lines from wherever the boxes sit.
+4. Why it pays (`.ways`): the three ways to grow a business, with the third (keep more of every sale) marked "I help here".
+5. What it looks like (`.ba`): a pinned scene. The page holds still while four jobs done by hand flip, one by one, to done for you. Each row has its own `--at` value, the point in the scroll where it flips.
+6. What you get (`.get`): the three things in every email (the job, the fix, the steps) and the terms strip. "Once a week" is a promise: keep it.
+7. Why listen to me (`.proof`): Farai's role card, the award poster with its caption, Girish Ramjuttun's review with the stars, and three build tiles (from before the Build Suite work) with walkthrough videos.
+8. Quick answers (`.faq`), the closing call to action, and the footer, which carries the "views are my own" line (`.own-views`). The footer year fills itself in (`.js-year`).
 
 ## Motion
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farai Kepekepe | Win back hours every week, without hiring</title>
-<meta name="description" content="A free weekly breakdown for owners of service businesses and agencies: one job your team still does by hand, and the simple system that takes it off your plate. By Farai Kepekepe, engineering and delivery lead at Build My System.">
-<meta property="og:title" content="Win back hours every week. Without hiring anyone.">
-<meta property="og:description" content="A free weekly breakdown: one job your team does by hand, and the system that takes it off your plate.">
+<title>Farai Kepekepe | Stop wasting hours on work a computer can do</title>
+<meta name="description" content="A free weekly email for business owners. Each week: one job your team does by hand, the simple system that does it for you, and the exact steps. By Farai Kepekepe.">
+<meta property="og:title" content="Your team wastes hours on work a computer can do.">
+<meta property="og:description" content="Every week, one of those jobs and how to hand it to a computer. Free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kepekepe.dev/">
 <meta property="og:image" content="https://kepekepe.dev/img/og.jpg">
@@ -20,7 +20,7 @@
 	{"@type": "Person", "@id": "https://kepekepe.dev/#farai", "name": "Farai Kepekepe", "url": "https://kepekepe.dev/", "image": "https://kepekepe.dev/img/farai.webp", "email": "mailto:farai@kepekepe.dev",
 	 "jobTitle": "Engineering and delivery lead", "worksFor": {"@type": "Organization", "name": "Build My System"},
 	 "address": {"@type": "PostalAddress", "addressLocality": "Bulawayo", "addressCountry": "ZW"},
-	 "description": "Engineering and delivery lead at Build My System. Writes a free weekly breakdown for owners of service businesses and agencies: one job done by hand, and the system that takes it over.",
+	 "description": "Engineering and delivery lead at Build My System. Writes a free weekly email for business owners: one job their team does by hand, the simple system that does it for them, and the exact steps.",
 	 "knowsAbout": ["AI agents", "Workflow automation", "n8n", "Software delivery", "Reviewing and testing AI-generated code", "Full-stack development", "React", "ASP.NET Core", "Idempotent payment processing", "HL7 FHIR"],
 	 "award": "1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021",
 	 "sameAs": ["https://www.linkedin.com/in/keps/"]},
@@ -83,7 +83,7 @@ a { color: var(--ink-2); }
 .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 52px; align-items: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-2); }
 .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
-h1 { margin: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); }
+h1 { margin: 0; font-size: clamp(30px, 3.1vw, 42px); line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); }
 h1 .line { white-space: nowrap; }
 .sub { margin: 20px 0 0; max-width: 34em; font-size: 18px; line-height: 1.6; color: var(--text); }
 
@@ -146,6 +146,22 @@ h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; letter-s
 
 /* ---------- Scroll progress line (scrollcraft) ---------- */
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* ---------- Why it pays: the three ways to grow a business ---------- */
+.ways { background: #fff; }
+.way-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.way { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-height: 190px; padding: 26px 24px; border-radius: 22px; background: #f7f8fd; border: 1px solid #ebe8f8; overflow: hidden; }
+.way .big { position: absolute; right: 14px; bottom: -26px; font-size: 140px; font-weight: 800; line-height: 1; color: rgba(139, 92, 246, 0.08); }
+.way .ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: #ebe6fb; color: var(--violet); }
+.way .ico svg { width: 26px; height: 26px; }
+.way h3 { position: relative; margin: 0; font-size: 21px; line-height: 1.25; color: var(--ink); }
+.way.me3 { background: #15132e; border-color: #15132e; box-shadow: 0 20px 50px rgba(139, 92, 246, 0.3); }
+.way.me3 .big { color: rgba(196, 165, 255, 0.14); }
+.way.me3 .ico { background: var(--grad); color: #fff; }
+.way.me3 h3 { color: #fff; }
+.way .tag { position: relative; margin-top: auto; padding: 6px 12px; border-radius: 999px; background: #22c55e; color: #fff; font-size: 13px; font-weight: 700; }
+.ways-say { margin: 30px auto 0; max-width: 30em; text-align: center; font-size: 19px; line-height: 1.5; color: var(--muted); }
+.ways-say b { display: block; color: var(--ink); }
 
 /* ---------- Before and after: a pinned scene. Four jobs done by hand flip, one by one, to handled.
    The engine publishes the scroll progress through this section as --sc-p (0 to 1); each row flips
@@ -265,7 +281,12 @@ footer a { color: var(--muted); }
 @media (max-width: 920px) {
 	.hero .wrap { grid-template-columns: 1fr; gap: 64px; }
 	.stage { max-width: 520px; margin: 0 auto; width: 100%; }
-	.who-grid, .builds, .get, .faq { grid-template-columns: 1fr; }
+	.who-grid, .builds, .get, .faq, .way-grid { grid-template-columns: 1fr; }
+	.way { min-height: 0; flex-direction: row; align-items: center; padding: 18px; }
+	.way h3 { font-size: 17px; }
+	.way .tag { margin: 0 0 0 auto; font-size: 11px; }
+	.way .big { font-size: 90px; bottom: -18px; }
+	.ways-say { font-size: 16px; }
 	.award { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 560px) {
@@ -316,35 +337,35 @@ footer a { color: var(--muted); }
 <header class="top">
 	<div class="wrap">
 		<a class="logo" href="./">kepekepe<span>.dev</span></a>
-		<a class="top-cta" href="#apply">Get the free breakdown</a>
+		<a class="top-cta" href="#apply">Get the free email</a>
 	</div>
 </header>
 
 <main>
-	<!-- ===== 1. Hero: who it is for, the outcome, the free offer, the form, a picture of a working system ===== -->
+	<!-- ===== 1. Hero: the problem, the offer, the form ===== -->
 	<section class="hero">
 		<div class="wrap">
 			<div>
 				<p class="eyebrow"><i></i>Engineering and delivery lead at Build My System</p>
-				<h1><span class="line">Win back hours every week.</span><br><span class="line grad-text">Without hiring anyone.</span></h1>
-				<p class="sub">For owners of service businesses and agencies. Every week I break down one job your team still does by hand, and the simple system that takes it off your plate.</p>
+				<h1><span class="line">Your team wastes hours</span><br><span class="line grad-text">on work a computer can do.</span></h1>
+				<p class="sub">Every week, I show you one of those jobs and how to hand it to a computer. Free.</p>
 
 				<div class="apply" id="apply">
-					<p class="why"><b>The weekly breakdown, free.</b> One job, one system, step by step. Tell me where to send it.</p>
-					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. Your business</span></div>
+					<p class="why"><b>One email a week.</b> One job. One fix. The exact steps.</p>
+					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. Your work</span></div>
 					<!-- Sign-ups go to the site's inbox through FormSubmit (formsubmit.co). The first ever message triggers a one-time confirmation email. -->
 					<form action="https://formsubmit.co/farai@kepekepe.dev" method="POST" novalidate>
-						<input type="hidden" name="_subject" value="New weekly breakdown sign-up from kepekepe.dev">
+						<input type="hidden" name="_subject" value="New weekly email sign-up from kepekepe.dev">
 						<input type="hidden" name="_template" value="table">
 						<input type="hidden" name="_next" value="https://kepekepe.dev/?sent=1#apply">
 						<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none;">
 						<div class="step-1">
 							<div class="field"><label for="f-name">Your name</label><input id="f-name" name="Name" autocomplete="name" required placeholder="Jane Smith"></div>
 							<div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
-							<button class="cta" type="button" data-next>Send me the weekly breakdown<small>Next: one question about your business</small></button>
+							<button class="cta" type="button" data-next>Get the free weekly email<small>Next: one quick question</small></button>
 						</div>
 						<div class="step-2">
-							<div class="field"><label for="f-type">What best describes you?</label>
+							<div class="field"><label for="f-type">What do you do?</label>
 								<select id="f-type" name="Role" required>
 									<option value="">Choose one</option>
 									<option>I run a service business</option>
@@ -353,24 +374,24 @@ footer a { color: var(--muted); }
 									<option>I build software</option>
 									<option>Just curious</option>
 								</select></div>
-							<div class="field"><label for="f-brief">Which job eats most of your week? <span class="opt">(optional)</span></label><textarea id="f-brief" name="Biggest time sink" placeholder="For example: chasing invoices, copying enquiries into a spreadsheet, writing the same emails."></textarea></div>
-							<button class="cta" type="submit">Get my free breakdowns<small>Reply &ldquo;stop&rdquo; to any email to leave</small></button>
+							<div class="field"><label for="f-brief">Which job eats most of your week? <span class="opt">(optional)</span></label><textarea id="f-brief" name="Biggest time sink" placeholder="For example: chasing invoices, or copying enquiries into a spreadsheet."></textarea></div>
+							<button class="cta" type="submit">Send me the emails<small>Reply &ldquo;stop&rdquo; any time to leave</small></button>
 							<button class="back" type="button" data-back>&larr; Back</button>
 						</div>
 					</form>
 					<div class="thanks" role="status">
 						<h2>You are in.</h2>
-						<p>Your first breakdown arrives with the next issue.</p>
+						<p>Your first email arrives with the next issue.</p>
 					</div>
 					<p class="alt">Roles, partnerships or speaking: <a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a></p>
 				</div>
 			</div>
 
 			<!-- Picture of a working system: one of Farai's own agents (the job-evaluation agent from his portfolio, not Company or client work), drawn in depth layers. -->
-			<div class="stage" aria-label="Example system: a workflow that reads new job emails, scores them with an AI model, logs them and sends an alert">
+			<div class="stage" aria-label="Example system: new job emails are read, saved and sent to your phone, with no one lifting a finger">
 				<div class="layer" data-depth="0.6">
 					<div class="canvas">
-						<div class="bar"><i></i><i></i><i></i><span>job-evaluation-agent</span><span class="status">Example</span></div>
+						<div class="bar"><i></i><i></i><i></i><span>new-job-emails</span><span class="status">Example</span></div>
 						<svg class="wires" aria-hidden="true">
 							<defs>
 								<linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="0"><stop offset="0" stop-color="#a87ffb"/><stop offset="1" stop-color="#7fa6fb"/></linearGradient>
@@ -385,68 +406,81 @@ footer a { color: var(--muted); }
 							<circle class="pulse" r="4" fill="#fff" filter="url(#glow)"><animateMotion dur="4.5s" repeatCount="indefinite" begin="2.4s" keyTimes="0;0.22;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#w4"/></animateMotion></circle>
 						</svg>
 						<!-- The connecting lines are drawn by the script at the end of the page, from wherever these boxes sit. -->
-						<div class="node" id="n-gmail" style="left: 5%; top: 15%;"><span class="tag">Trigger</span><b>Gmail</b><small>New job email</small></div>
-						<div class="node" id="n-llm" style="left: 56%; top: 15%;"><span class="tag">AI model</span><b>LLM evaluator</b><small>Scores, drafts proposal</small></div>
-						<div class="node fallback" id="n-groq" style="left: 56%; top: 42%;"><span class="tag">Failover</span><b>Groq</b><small>If the main model fails</small></div>
-						<div class="node" id="n-sheets" style="left: 5%; top: 64%;"><span class="tag">Log</span><b>Google Sheets</b><small>Priority, audit trail</small></div>
-						<div class="node" id="n-tg" style="left: 56%; top: 72%;"><span class="tag">Alert</span><b>Telegram</b><small>Instant notification</small></div>
+						<div class="node" id="n-gmail" style="left: 5%; top: 15%;"><span class="tag">1. Comes in</span><b>Gmail</b><small>A new job email</small></div>
+						<div class="node" id="n-llm" style="left: 56%; top: 15%;"><span class="tag">2. Read</span><b>AI reads it</b><small>Rates it, drafts a reply</small></div>
+						<div class="node fallback" id="n-groq" style="left: 56%; top: 42%;"><span class="tag">Backup</span><b>Second AI</b><small>Steps in if the first fails</small></div>
+						<div class="node" id="n-sheets" style="left: 5%; top: 64%;"><span class="tag">3. Saved</span><b>Google Sheets</b><small>Every job on record</small></div>
+						<div class="node" id="n-tg" style="left: 56%; top: 72%;"><span class="tag">4. You know</span><b>Telegram</b><small>Alert on your phone</small></div>
 					</div>
 				</div>
 				<div class="layer badge" data-depth="1.4">
 					<picture><source type="image/avif" srcset="img/farai.avif"><img src="img/farai.webp" width="320" height="320" alt="Farai Kepekepe"></picture>
-					<span><b>Built by Farai</b>Runs on its own</span>
+					<span><b>Built by Farai</b>Runs by itself, 24/7</span>
 				</div>
 				<div class="layer chips" data-depth="1.1">
-					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No manual sorting</span>
+					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No sorting by hand</span>
 					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nothing missed</span>
-					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instant alert</span>
+					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>You hear in seconds</span>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ===== 2. Before and after: what one breakdown does, shown as four jobs flipping from "by hand" to "handled" ===== -->
+	<!-- ===== 2. Why it pays: the three ways to grow a business, from first principles ===== -->
+	<section class="ways" data-sc-act="flow">
+		<div class="wrap">
+			<p class="kicker center">Why it pays</p>
+			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">There are only 3 ways to grow a business.</h2>
+			<div class="way-grid" data-sc-in data-sc-stagger="120">
+				<div class="way"><span class="big">1</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><h3>Get more customers</h3></div>
+				<div class="way"><span class="big">2</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><h3>Get them to buy more, or for longer</h3></div>
+				<div class="way me3"><span class="big">3</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Keep more of every sale</h3><span class="tag">I help here</span></div>
+			</div>
+			<p class="ways-say" data-sc-in>Every hour of busywork costs you money. <b>Hand it to a computer, and you keep that money.</b></p>
+		</div>
+	</section>
+
+	<!-- ===== 3. What it looks like: four jobs flip from by hand to done for you ===== -->
 	<section class="ba" data-sc-act="pin" data-sc-span="2.6" aria-labelledby="ba-title">
 		<div class="ba-stage" data-sc-stage>
 			<div class="ba-head">
-				<p class="kicker" style="color: #a78bfa;">What a breakdown does</p>
-				<h2 id="ba-title">From done by hand <span class="grad-text">to handled.</span></h2>
-				<p>Jobs like these quietly eat a service business's week. Each breakdown takes one of them and shows the system that does it instead.</p>
+				<p class="kicker" style="color: #a78bfa;">What it looks like</p>
+				<h2 id="ba-title">Jobs like these eat your week. <span class="grad-text">A computer can do them.</span></h2>
 			</div>
-			<div class="ba-cols" aria-hidden="true"><span>Today</span><span>After the system</span></div>
+			<div class="ba-cols" aria-hidden="true"><span>Now: by hand</span><span>After: done for you</span></div>
 			<ol class="ba-list">
-				<li class="row" style="--at: 0.1;"><span class="was"><span class="x-ico">&times;</span><s>Copying enquiries into a spreadsheet</s></span><span class="arrow"></span><span class="now">Every enquiry logged and sorted<span class="ok-ico">&#10003;</span></span></li>
-				<li class="row" style="--at: 0.27;"><span class="was"><span class="x-ico">&times;</span><s>Chasing unpaid invoices</s></span><span class="arrow"></span><span class="now">Reminders go out on time<span class="ok-ico">&#10003;</span></span></li>
-				<li class="row" style="--at: 0.44;"><span class="was"><span class="x-ico">&times;</span><s>Typing the same details twice</s></span><span class="arrow"></span><span class="now">Entered once, updated everywhere<span class="ok-ico">&#10003;</span></span></li>
+				<li class="row" style="--at: 0.1;"><span class="was"><span class="x-ico">&times;</span><s>Copying enquiries into a spreadsheet</s></span><span class="arrow"></span><span class="now">Every enquiry saved for you<span class="ok-ico">&#10003;</span></span></li>
+				<li class="row" style="--at: 0.27;"><span class="was"><span class="x-ico">&times;</span><s>Chasing unpaid invoices</s></span><span class="arrow"></span><span class="now">Reminders go out on their own<span class="ok-ico">&#10003;</span></span></li>
+				<li class="row" style="--at: 0.44;"><span class="was"><span class="x-ico">&times;</span><s>Typing the same details twice</s></span><span class="arrow"></span><span class="now">Type it once, it shows up everywhere<span class="ok-ico">&#10003;</span></span></li>
 				<li class="row" style="--at: 0.61;"><span class="was"><span class="x-ico">&times;</span><s>Remembering to follow up</s></span><span class="arrow"></span><span class="now">Follow-ups sent for you<span class="ok-ico">&#10003;</span></span></li>
 			</ol>
-			<p class="ba-foot"><b>One job a week.</b> Explained in plain words, with the exact steps.</p>
+			<p class="ba-foot"><b>Each week, I take one job like these</b> and show you how to hand it over.</p>
 		</div>
 	</section>
 
-	<!-- ===== 3. What you get: the three parts of every breakdown, and the terms ===== -->
+	<!-- ===== 4. What you get: exactly what is in each email ===== -->
 	<section data-sc-act="flow">
 		<div class="wrap">
 			<p class="kicker center">What you get</p>
-			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Every breakdown has three parts.</h2>
+			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Every email gives you three things.</h2>
 			<div class="get" data-sc-in data-sc-stagger="100">
-				<div class="part" data-sc-tilt="5"><span class="num">01</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>The time sink</h3><p>One job a real kind of business still does by hand, and what it costs them.</p></div>
-				<div class="part" data-sc-tilt="5"><span class="num">02</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2.5 2.5 0 0 1 2.5 2.5v5"/></svg></span><h3>The system</h3><p>The fix, drawn step by step, with the tools to build it.</p></div>
-				<div class="part" data-sc-tilt="5"><span class="num">03</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>The safety net</h3><p>What keeps it working when something goes wrong.</p></div>
+				<div class="part" data-sc-tilt="5"><span class="num">01</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>The job</h3><p>One task businesses still do by hand.</p></div>
+				<div class="part" data-sc-tilt="5"><span class="num">02</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2.5 2.5 0 0 1 2.5 2.5v5"/></svg></span><h3>The fix</h3><p>The simple system that does it for you.</p></div>
+				<div class="part" data-sc-tilt="5"><span class="num">03</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><h3>The steps</h3><p>Exactly how to set it up, and keep it working.</p></div>
 			</div>
 			<div class="terms-strip" data-sc-in>
 				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free</span>
-				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One email a week</span>
+				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Once a week</span>
+				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plain words</span>
 				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No sales pitch</span>
-				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Leave any time</span>
 			</div>
 		</div>
 	</section>
 
-	<!-- ===== 4. Who is behind it: role, the award, a client review, past builds ===== -->
+	<!-- ===== 5. Why listen to me: role, award, review, past builds ===== -->
 	<section class="proof" data-sc-act="flow">
 		<div class="wrap">
-			<p class="kicker">Who writes it</p>
+			<p class="kicker">Why listen to me</p>
 			<h2 data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">I build these systems for a living.</h2>
 			<div class="who-grid" data-sc-in data-sc-stagger="120">
 				<div class="me">
@@ -454,16 +488,16 @@ footer a { color: var(--muted); }
 						<picture><source type="image/avif" srcset="img/farai.avif"><img src="img/farai.webp" width="320" height="320" alt="Farai Kepekepe" loading="lazy"></picture>
 						<div><b>Farai Kepekepe</b><span>Engineering and delivery lead, Build My System</span></div>
 					</div>
-					<p>I lead engineering and delivery at Build My System, which builds and maintains custom software for businesses. I build fast with the best AI tools, and I check every system before it goes live.</p>
+					<p>We build custom software for businesses. I lead the building. I use the best AI tools to build fast, and I test everything before it goes live.</p>
 					<ul>
-						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Systems that keep working when a step fails</li>
-						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A record of everything they do</li>
-						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Explained so the owner understands them</li>
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Built to keep working, even when a step fails</li>
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Every action recorded</li>
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Explained in plain words</li>
 					</ul>
 				</div>
 				<a class="award" href="https://forumonline.unam.edu.na/first-ai-start-up-pitch-empowers-innovative-entrepreneurs/" target="_blank" rel="noopener">
 					<picture><source type="image/avif" srcset="img/unam.avif"><img src="img/unam.webp" width="1200" height="900" alt="University of Namibia AI Tech Pitch Night winners poster, with Farai Kepekepe's team, Farm Fresh Bytes, in first place" loading="lazy"></picture>
-					<span class="cap"><span class="medal">1st</span><span><b>1st place, AI Startup Pitch Competition</b>University of Namibia, 2021.<span class="more"> I led the team and gave the pitch. Nine teams competed.</span> Read the article &rarr;</span></span>
+					<span class="cap"><span class="medal">1st</span><span><b>1st place, AI startup competition</b>University of Namibia, 2021.<span class="more"> I led the team and gave the pitch. Nine teams entered.</span> Read the article &rarr;</span></span>
 				</a>
 			</div>
 			<figure class="review" data-sc-in>
@@ -474,41 +508,42 @@ footer a { color: var(--muted); }
 				</div>
 				<div class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>5.0</b> <span class="one-star" aria-hidden="true" style="color: #f59e0b;">&#9733;</span><small>Rating on Upwork</small></div>
 			</figure>
-			<div class="builds-head"><h3>Systems I have built</h3><span>Each has a short video walkthrough.</span></div>
+			<div class="builds-head"><h3>Systems I have built</h3><span>Tap one to watch a short video.</span></div>
 			<div class="builds" data-sc-in data-sc-stagger="110">
 				<a class="build" href="https://youtu.be/5Jo5vj2YKD4" target="_blank" rel="noopener" data-sc-tilt="6">
-					<div class="viz" aria-hidden="true"><div class="pipe"><i>Email</i><i>Score</i><i>Log</i><i>Alert</i><span class="spark"></span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></div>
-					<div class="meta"><span class="type">Sales</span><h4>New jobs sorted and answered, with no manual triage</h4></div>
+					<div class="viz" aria-hidden="true"><div class="pipe"><i>Email</i><i>Read</i><i>Save</i><i>Alert</i><span class="spark"></span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></div>
+					<div class="meta"><span class="type">Sales</span><h4>New job emails read and sorted for you</h4></div>
 				</a>
 				<a class="build" href="https://youtu.be/YztjwKBV_UY" target="_blank" rel="noopener" data-sc-tilt="6">
-					<div class="viz" aria-hidden="true"><div class="pipe"><i>Pay</i><i>Ledger</i><i>Receipt</i><i>Email</i><span class="spark" style="animation-delay: 0.8s;"></span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></div>
-					<div class="meta"><span class="type">Finance</span><h4>Payments and receipts that never go out twice</h4></div>
+					<div class="viz" aria-hidden="true"><div class="pipe"><i>Pay</i><i>Record</i><i>Receipt</i><i>Email</i><span class="spark" style="animation-delay: 0.8s;"></span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></div>
+					<div class="meta"><span class="type">Money</span><h4>Payments and receipts that never go out twice</h4></div>
 				</a>
 				<a class="build" href="https://youtu.be/UbPlYk0WbuQ" target="_blank" rel="noopener" data-sc-tilt="6">
-					<div class="viz" aria-hidden="true"><div class="pipe"><i>App</i><i>API</i><i>Data</i><i>Sync</i><span class="spark" style="animation-delay: 1.6s;"></span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></div>
-					<div class="meta"><span class="type">Healthcare</span><h4>Patient records kept secure and in sync</h4></div>
+					<div class="viz" aria-hidden="true"><div class="pipe"><i>App</i><i>Check</i><i>Store</i><i>Sync</i><span class="spark" style="animation-delay: 1.6s;"></span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch</span></div>
+					<div class="meta"><span class="type">Healthcare</span><h4>Patient records kept safe and in sync</h4></div>
 				</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- ===== 5. Three quick answers (the objections), then the close ===== -->
+	<!-- ===== 6. Quick answers (the objections) ===== -->
 	<section data-sc-act="flow">
 		<div class="wrap">
-			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Three quick answers.</h2>
+			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Quick answers.</h2>
 			<div class="faq" data-sc-in data-sc-stagger="100">
-				<div class="qa"><h3>Do I need to be technical?</h3><p>No. Every breakdown is in plain words, with pictures of each step.</p></div>
-				<div class="qa"><h3>Will you try to sell me something?</h3><p>No. The breakdowns are the whole offer. There is no pitch at the end.</p></div>
-				<div class="qa"><h3>Whose business is in it?</h3><p>Nobody's. Each example is rebuilt from scratch, with no real client names or data.</p></div>
+				<div class="qa"><h3>Is it really free?</h3><p>Yes. No card. No catch.</p></div>
+				<div class="qa"><h3>Do I need to be technical?</h3><p>No. Plain words and pictures.</p></div>
+				<div class="qa"><h3>Will you try to sell me something?</h3><p>No. The emails are the whole thing.</p></div>
 			</div>
 		</div>
 	</section>
 
+	<!-- ===== 7. Close ===== -->
 	<section class="close" data-sc-act="flow">
 		<div class="wrap">
-			<h2 data-sc-cue="0.1 4 0.03 0" data-sc-kinetic="words">Your next free hour is one system away.</h2>
-			<p>Free, every week, in plain words.</p>
-			<a class="cta" href="#apply" data-sc-magnet="0.3">Send me the weekly breakdown<small>Two short steps, under a minute</small></a>
+			<h2 data-sc-cue="0.1 4 0.03 0" data-sc-kinetic="words">Busywork costs you money every week.</h2>
+			<p>Get one job off your plate each week. Free.</p>
+			<a class="cta" href="#apply" data-sc-magnet="0.3">Get the free weekly email<small>Two short steps, under a minute</small></a>
 		</div>
 	</section>
 </main>
@@ -519,7 +554,7 @@ footer a { color: var(--muted); }
 		<nav aria-label="Contact and legal">
 			<a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a>
 			<a href="about/">Full profile</a>
-			<a href="notes/">Breakdowns</a>
+			<a href="notes/">Past emails</a>
 			<a href="https://www.linkedin.com/in/keps/" target="_blank" rel="noopener">LinkedIn</a>
 			<a href="privacy/">Privacy policy</a>
 			<a href="terms/">Terms</a>
