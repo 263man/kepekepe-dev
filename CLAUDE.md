@@ -1,11 +1,18 @@
 # kepekepe.dev
 
-Farai Kepekepe's offer page for agencies: white-label AI agents, n8n workflows and full-stack builds. A static site hosted free on GitHub Pages.
+Farai Kepekepe's personal site: who he is, his current role, and a sign-up for his free field notes (notes and videos on delivering software when AI writes the code). A static site hosted free on GitHub Pages. It sells no services.
 
 ## Ground rules
 
 - Edit the HTML files directly. There is no build step and no framework. Committing to `main` publishes the site: the workflow in `.github/workflows/pages.yml` deploys it to GitHub Pages in about a minute.
-- The page follows Alex Hormozi's landing-page rules: one offer, one form, three objections, proof. Anything that does not raise the share of qualified visitors who send a brief stays off the page.
+- The page follows Alex Hormozi's landing-page rules: one offer (the free field notes), one form, three objections, proof. Anything that does not raise the share of the right visitors who subscribe stays off the page.
+- Contract rules. Farai works for Build Suite LLC (trading as Build with Jeremy and Build My System) under a contractor agreement from 1 January 2027; section 2.6 covers his own content and section 2.5 his outside work. This site must keep to them:
+  1. Never name or hint at any Company client, and never show client data, client work, or screens or code from Build Suite or another Company system unless Jeremy has approved it in writing first.
+  2. His title is "engineering and delivery lead at Build My System" (from SOW-001). Describe the relationship accurately and no further.
+  3. Farai speaks only for himself. Keep the "views are my own" line in the footer and in the terms.
+  4. No offer of services aimed at Company clients or prospects, and no use of Company names or Jeremy's name in a sponsorship or endorsement without written approval. Do not add a "hire me", "free build" or booking offer without Farai first clearing it against section 2.5.
+  5. No link to buildmysystem.co or buildwithjeremy.com until credit for leads is agreed in writing.
+  If Jeremy asks in writing for something to change, it must be fixed or removed within 24 hours.
 - Copy is British English, with no em dashes. Make no claims that are not already on the page or in the testimonial.
 - The owner is not a developer. Explain changes in plain words.
 
@@ -19,11 +26,11 @@ Farai Kepekepe's offer page for agencies: white-label AI agents, n8n workflows a
 ## Where things are in index.html
 
 1. Microsoft Clarity visitor analytics: between `CLARITY:START` and `CLARITY:END` in the head. The privacy page mentions it; remove both together.
-2. Hero: headline, sub-headline and the two-step form (`id="apply"`). Briefs go to farai@kepekepe.dev through FormSubmit (formsubmit.co); the very first message triggers a confirmation email that must be clicked once.
-3. Hero picture: `.stage`, a drawn workflow of a real delivered build. The script at the end draws the connecting lines from wherever the boxes sit, so boxes can move without redrawing anything.
-4. The three objections: `.objections`, most common first.
-5. Proof: Girish Ramjuttun's testimonial and three build cards with walkthrough videos.
-6. Closing call to action and the footer. The footer year fills itself in (`.js-year`).
+2. Hero: title line, headline, sub-headline and the two-step sign-up form (`id="apply"`). Sign-ups go to farai@kepekepe.dev through FormSubmit (formsubmit.co); the very first message triggers a confirmation email that must be clicked once. Farai keeps the list himself; anyone who replies "stop" is removed.
+3. Hero picture: `.stage`, a drawn workflow of one of Farai's own agents (not Company or client work). The script at the end draws the connecting lines from wherever the boxes sit, so boxes can move without redrawing anything.
+4. The three objections to subscribing: `.objections`, most common first.
+5. Proof: Girish Ramjuttun's testimonial, three build cards from before the Build Suite work, with walkthrough videos, and the current-role line.
+6. Closing call to action and the footer, which carries the "views are my own" line (`.own-views`). The footer year fills itself in (`.js-year`).
 
 ## Motion
 

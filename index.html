@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farai Kepekepe | White-label AI agents and automation for agencies</title>
-<meta name="description" content="Hand me the AI agents, n8n workflows and full-stack builds your agency has sold. I deliver them production-ready, under your brand. Your first build is free.">
-<meta property="og:title" content="Your agency sells it. I build it.">
-<meta property="og:description" content="White-label AI agents, n8n workflows and full-stack builds for agencies. First build free.">
+<title>Farai Kepekepe | Field notes on delivering software when AI writes the code</title>
+<meta name="description" content="Farai Kepekepe leads engineering and delivery at Build My System. Field notes on the work AI cannot take over: finding the real problem, checking what the machine built and answering for what goes live.">
+<meta property="og:title" content="Farai Kepekepe | AI writes the code. I own what ships.">
+<meta property="og:description" content="Field notes on delivering software when AI writes the code. By Farai Kepekepe, engineering and delivery lead at Build My System.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kepekepe.dev/">
 <meta property="og:image" content="https://kepekepe.dev/img/farai.webp">
@@ -80,6 +80,7 @@ h1 .line { white-space: nowrap; }
 .steps span.on { border-color: var(--violet); color: var(--violet); }
 .field { margin-bottom: 10px; }
 .field label { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.field label .opt { font-weight: 400; color: var(--muted); }
 .field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #d9d6ee; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
 .field textarea { min-height: 96px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: #6b7280; }
@@ -157,6 +158,7 @@ h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-s
 /* ---------- Footer: contact and legal ---------- */
 footer { padding: 30px 0 40px; border-top: 1px solid #e7e4f6; font-size: 13px; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
+footer .own-views { order: 3; flex-basis: 100%; margin: 4px 0 0; font-size: 12px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 footer a { color: var(--muted); }
 
@@ -200,7 +202,7 @@ footer a { color: var(--muted); }
 <header class="top">
 	<div class="wrap">
 		<a class="logo" href="./">kepekepe<span>.dev</span></a>
-		<a class="top-cta" href="#apply">Get your first build free</a>
+		<a class="top-cta" href="#apply">Get the field notes</a>
 	</div>
 </header>
 
@@ -209,61 +211,52 @@ footer a { color: var(--muted); }
 	<section class="hero">
 		<div class="wrap">
 			<div>
-				<p class="eyebrow"><i></i>White-label build partner for agencies</p>
-				<h1><span class="line">Your agency sells it.</span><br><span class="line grad-text">I build it.</span></h1>
-				<p class="sub">Hand me the AI agents, n8n workflows and full-stack builds you have already sold. I deliver them production-ready, under your brand, so you clear the backlog without hiring.</p>
+				<p class="eyebrow"><i></i>Engineering and delivery lead at Build My System</p>
+				<h1><span class="line">AI writes the code.</span><br><span class="line grad-text">I own what ships.</span></h1>
+				<p class="sub">Machines do more of the building every month. My work is the part they cannot take: finding the real problem, checking what the machine built, and answering for what goes live. These are my field notes from doing it every week.</p>
 
 				<div class="apply" id="apply">
-					<p class="why"><b>Your first build is free.</b> Tell me where to send your scoped plan and timeline.</p>
-					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. The build</span></div>
-					<!-- Messages go to farai@kepekepe.dev through FormSubmit (formsubmit.co). The first ever message triggers a one-time confirmation email. -->
+					<p class="why"><b>Free field notes, in your inbox.</b> One email whenever a new note or video is out. Tell me where to send them.</p>
+					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. Your work</span></div>
+					<!-- Sign-ups go to farai@kepekepe.dev through FormSubmit (formsubmit.co). The first ever message triggers a one-time confirmation email. -->
 					<form action="https://formsubmit.co/farai@kepekepe.dev" method="POST" novalidate>
-						<input type="hidden" name="_subject" value="New build brief from kepekepe.dev">
+						<input type="hidden" name="_subject" value="New field notes sign-up from kepekepe.dev">
 						<input type="hidden" name="_template" value="table">
 						<input type="hidden" name="_next" value="https://kepekepe.dev/?sent=1#apply">
 						<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none;">
 						<div class="step-1">
 							<div class="field"><label for="f-name">Your name</label><input id="f-name" name="Name" autocomplete="name" required placeholder="Jane Smith"></div>
-							<div class="field"><label for="f-email">Work email</label><input id="f-email" name="Email" type="email" autocomplete="email" required placeholder="jane@youragency.com"></div>
-							<div class="field"><label for="f-site">Agency website</label><input id="f-site" name="Agency website" type="text" inputmode="url" autocomplete="url" required placeholder="youragency.com"></div>
-							<button class="cta" type="button" data-next>Get my first build free<small>Next: describe the build in a few lines</small></button>
+							<div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
+							<button class="cta" type="button" data-next>Send me the field notes<small>Next: one question about your work</small></button>
 						</div>
 						<div class="step-2">
-							<div class="field"><label for="f-type">What needs building?</label>
-								<select id="f-type" name="Build type" required>
+							<div class="field"><label for="f-type">What best describes you?</label>
+								<select id="f-type" name="Role" required>
 									<option value="">Choose one</option>
-									<option>AI agent</option>
-									<option>n8n or Make workflow</option>
-									<option>Full-stack app</option>
-									<option>Spreadsheet or Apps Script system</option>
-									<option>Not sure yet</option>
+									<option>I run an agency</option>
+									<option>I run a service business</option>
+									<option>I build software</option>
+									<option>I hire or partner with builders</option>
+									<option>Just curious</option>
 								</select></div>
-							<div class="field"><label for="f-brief">The brief</label><textarea id="f-brief" name="Brief" required placeholder="A few lines is enough. A Loom, doc or spreadsheet link works too."></textarea></div>
-							<div class="field"><label for="f-when">When do you need it?</label>
-								<select id="f-when" name="Timeline" required>
-									<option value="">Choose one</option>
-									<option>This week</option>
-									<option>Within a month</option>
-									<option>Next quarter</option>
-									<option>Just exploring</option>
-								</select></div>
-							<button class="cta" type="submit">Send brief, claim my free build<small>You get a scoped plan and timeline back</small></button>
+							<div class="field"><label for="f-brief">What should I write about? <span class="opt">(optional)</span></label><textarea id="f-brief" name="Topic request" placeholder="A problem you keep running into, or a question about AI and delivery."></textarea></div>
+							<button class="cta" type="submit">Subscribe<small>Reply &ldquo;stop&rdquo; to any email to leave</small></button>
 							<button class="back" type="button" data-back>&larr; Back</button>
 						</div>
 					</form>
 					<div class="thanks" role="status">
-						<h2>Brief received.</h2>
-						<p>I will reply to your work email with a scoped plan and timeline for your free first build.</p>
+						<h2>You are on the list.</h2>
+						<p>The next field note comes to your inbox as soon as it is out.</p>
 					</div>
-					<p class="alt">Prefer to talk first? <a href="https://calendly.com/fckepekepe/30min" target="_blank" rel="noopener">Book a 30-minute call</a></p>
+					<p class="alt">Roles, partnerships or speaking: <a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a></p>
 				</div>
 			</div>
 
-			<!-- Proof image: a real delivered workflow (the Upwork job-evaluation agent from the portfolio), drawn in depth layers. -->
-			<div class="stage" aria-label="Example of a delivered build: an AI agent workflow that reads new job emails, scores them with an AI model, logs them and sends an alert">
+			<!-- Proof image: one of Farai's own agents (the job-evaluation agent from his portfolio, not Company or client work), drawn in depth layers. -->
+			<div class="stage" aria-label="One of my own builds: an AI agent workflow that reads new job emails, scores them with an AI model, logs them and sends an alert">
 				<div class="layer" data-depth="0.6">
 					<div class="canvas">
-						<div class="bar"><i></i><i></i><i></i><span>job-evaluation-agent</span><span class="status">Delivered</span></div>
+						<div class="bar"><i></i><i></i><i></i><span>job-evaluation-agent</span><span class="status">My build</span></div>
 						<svg class="wires" aria-hidden="true">
 							<defs>
 								<linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="0"><stop offset="0" stop-color="#a87ffb"/><stop offset="1" stop-color="#7fa6fb"/></linearGradient>
@@ -287,37 +280,37 @@ footer a { color: var(--muted); }
 				</div>
 				<div class="layer badge" data-depth="1.4">
 					<picture><source type="image/avif" srcset="img/farai.avif"><img src="img/farai.webp" width="320" height="320" alt="Farai Kepekepe"></picture>
-					<span><b>Built by Farai</b>Shipped under your brand</span>
+					<span><b>Built by Farai</b>Checked before it ships</span>
 				</div>
 				<div class="layer chips" data-depth="1.1">
 					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Error handling</span>
 					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Audit trail</span>
-					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documented handover</span>
+					<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Model failover</span>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- ===== The three biggest objections, most common first ===== -->
+	<!-- ===== The three biggest objections to subscribing, most common first ===== -->
 	<section>
 		<div class="wrap">
-			<p class="kicker reveal">Before you send a brief</p>
-			<h2 class="reveal">The three questions agencies ask first.</h2>
+			<p class="kicker reveal">Before you subscribe</p>
+			<h2 class="reveal">Three questions people ask first.</h2>
 			<div class="objections">
 				<div class="obj reveal">
 					<span class="n">01</span>
-					<h3>What if the build is not good enough?</h3>
-					<p>Your first project is free, so you judge the build, the documentation and the communication before any money changes hands. Every system ships with error handling, idempotency and audit trails, not a fragile prototype.</p>
+					<h3>Is this more AI hype?</h3>
+					<p>Every note starts from real delivery: software shipped for real businesses that week, what broke, what held and what it cost. Where a tool falls short, I say so.</p>
 				</div>
 				<div class="obj reveal">
 					<span class="n">02</span>
-					<h3>Will my client find out, or will you go around me?</h3>
-					<p>Your clients never know I exist. I work under your brand and stay behind the scenes. You own the client relationship, the deliverable and the credit.</p>
+					<h3>Will I see anyone's private work?</h3>
+					<p>Client names, data and code never appear. Each lesson is rebuilt on a fresh example, so you get the pattern and the numbers without anyone's secrets.</p>
 				</div>
 				<div class="obj reveal">
 					<span class="n">03</span>
-					<h3>Will I end up managing you?</h3>
-					<p>Send the brief however is easiest: a doc, a Loom, a messy spreadsheet. You get a scoped plan, working checkpoints and a documented handover. I am on GMT+2, with strong overlap with UK and US East Coast hours.</p>
+					<h3>How often will you email me?</h3>
+					<p>Only when a new note or video is out, and never to sell you something you did not ask for. Reply &ldquo;stop&rdquo; to any email and you are off the list.</p>
 				</div>
 			</div>
 		</div>
@@ -358,16 +351,16 @@ footer a { color: var(--muted); }
 					<a href="https://youtu.be/UbPlYk0WbuQ" target="_blank" rel="noopener">Watch the walkthrough →</a>
 				</article>
 			</div>
-			<p class="extra reveal">Also: 1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021 (<a href="https://forumonline.unam.edu.na/first-ai-start-up-pitch-empowers-innovative-entrepreneurs/" target="_blank" rel="noopener">article</a>). Built with tools you already use: Claude, n8n, Google Sheets and Apps Script, React, ASP.NET Core, Docker.</p>
+			<p class="extra reveal">Now: engineering and delivery lead at Build My System, which builds and maintains custom software for businesses. Also: 1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021 (<a href="https://forumonline.unam.edu.na/first-ai-start-up-pitch-empowers-innovative-entrepreneurs/" target="_blank" rel="noopener">article</a>). Tools I work with: Claude, n8n, Google Sheets and Apps Script, React, ASP.NET Core, Docker.</p>
 		</div>
 	</section>
 
 	<!-- ===== Closing call to action ===== -->
 	<section class="close">
 		<div class="wrap">
-			<h2 class="reveal">Your next operational bottleneck is already solved in my head.</h2>
-			<p class="reveal">Send the brief. The first project is free. You judge the quality. If it works, we keep going.</p>
-			<a class="cta reveal" href="#apply">Get my first build free<small>Two short steps, under a minute</small></a>
+			<h2 class="reveal">Code keeps getting cheaper. The value is moving to judgement and ownership.</h2>
+			<p class="reveal">I am working out that shift in public, one delivery at a time. Follow along.</p>
+			<a class="cta reveal" href="#apply">Send me the field notes<small>Two short steps, under a minute</small></a>
 		</div>
 	</section>
 </main>
@@ -375,10 +368,10 @@ footer a { color: var(--muted); }
 <footer>
 	<div class="wrap">
 		<span>&copy; <span class="js-year">2026</span> Farai Kepekepe</span>
+		<p class="own-views">I speak only for myself here. These views are my own, not those of Build My System, Build with Jeremy or Jeremy Pittman.</p>
 		<nav aria-label="Contact and legal">
 			<a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a>
 			<a href="https://www.linkedin.com/in/keps/" target="_blank" rel="noopener">LinkedIn</a>
-			<a href="https://www.upwork.com/freelancers/kepekepe" target="_blank" rel="noopener">Upwork</a>
 			<a href="privacy/">Privacy policy</a>
 			<a href="terms/">Terms</a>
 		</nav>
