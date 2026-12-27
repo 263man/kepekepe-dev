@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farai Kepekepe | Stop wasting hours on work a computer can do</title>
-<meta name="description" content="A free weekly email for business owners. Each week: one job your team does by hand, the simple system that does it for you, and the exact steps. By Farai Kepekepe.">
+<title>Farai Kepekepe | Free Busywork Audit</title>
+<meta name="description" content="A free Busywork Audit for business owners: tell Farai Kepekepe how your business runs, and within a week get a plan with the 3 jobs a computer should be doing for you, the hours each costs, and the fix.">
 <meta property="og:title" content="Your team wastes hours on work a computer can do.">
-<meta property="og:description" content="Every week, one of those jobs and how to hand it to a computer. Free.">
+<meta property="og:description" content="Free Busywork Audit: the 3 jobs a computer should be doing for you, and how to fix them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kepekepe.dev/">
 <meta property="og:image" content="https://kepekepe.dev/img/og.jpg">
@@ -20,7 +20,7 @@
 	{"@type": "Person", "@id": "https://kepekepe.dev/#farai", "name": "Farai Kepekepe", "url": "https://kepekepe.dev/", "image": "https://kepekepe.dev/img/farai.webp", "email": "mailto:farai@kepekepe.dev",
 	 "jobTitle": "Engineering and delivery lead", "worksFor": {"@type": "Organization", "name": "Build My System"},
 	 "address": {"@type": "PostalAddress", "addressLocality": "Bulawayo", "addressCountry": "ZW"},
-	 "description": "Engineering and delivery lead at Build My System. Writes a free weekly email for business owners: one job their team does by hand, the simple system that does it for them, and the exact steps.",
+	 "description": "Engineering and delivery lead at Build My System. Offers a free Busywork Audit for business owners: a plan showing the 3 jobs a computer should be doing for them, the hours each costs, and the fix. Builds are done by Build My System.",
 	 "knowsAbout": ["AI agents", "Workflow automation", "n8n", "Software delivery", "Reviewing and testing AI-generated code", "Full-stack development", "React", "ASP.NET Core", "Idempotent payment processing", "HL7 FHIR"],
 	 "award": "1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021",
 	 "sameAs": ["https://www.linkedin.com/in/keps/"]},
@@ -217,6 +217,7 @@ h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; letter-s
 .award { position: relative; overflow: hidden; border-radius: 24px; background: #000; box-shadow: var(--shadow); text-decoration: none; display: block; }
 .award img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(.2, .7, .2, 1); }
 .award:hover img { transform: scale(1.03); }
+.award .early { position: absolute; top: 14px; left: 14px; padding: 7px 13px; border-radius: 999px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1e1b4b; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
 .award .cap { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
 .award .medal { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #fff; font-weight: 800; font-size: 15px; }
 .award .cap span { font-size: 13px; line-height: 1.4; color: var(--muted); }
@@ -337,7 +338,7 @@ footer a { color: var(--muted); }
 <header class="top">
 	<div class="wrap">
 		<a class="logo" href="./">kepekepe<span>.dev</span></a>
-		<a class="top-cta" href="#apply">Get the free email</a>
+		<a class="top-cta" href="#apply">Get my free audit</a>
 	</div>
 </header>
 
@@ -348,40 +349,39 @@ footer a { color: var(--muted); }
 			<div>
 				<p class="eyebrow"><i></i>Engineering and delivery lead at Build My System</p>
 				<h1><span class="line">Your team wastes hours</span><br><span class="line grad-text">on work a computer can do.</span></h1>
-				<p class="sub">Every week, I show you one of those jobs and how to hand it to a computer. Free.</p>
+				<p class="sub">I will find those hours for you, and show you how to get them back. Free.</p>
 
 				<div class="apply" id="apply">
-					<p class="why"><b>One email a week.</b> One job. One fix. The exact steps.</p>
-					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. Your work</span></div>
+					<p class="why"><b>The Free Busywork Audit.</b> Tell me how your business runs. Within a week, I send you a plan: the 3 jobs a computer should be doing for you, the hours each one costs, and how to fix it.</p>
+					<div class="steps" aria-hidden="true"><span class="on">1. You</span><span class="s2">2. Your business</span></div>
 					<!-- Sign-ups go to the site's inbox through FormSubmit (formsubmit.co). The first ever message triggers a one-time confirmation email. -->
 					<form action="https://formsubmit.co/farai@kepekepe.dev" method="POST" novalidate>
-						<input type="hidden" name="_subject" value="New weekly email sign-up from kepekepe.dev">
+						<input type="hidden" name="_subject" value="New Busywork Audit request from kepekepe.dev">
 						<input type="hidden" name="_template" value="table">
 						<input type="hidden" name="_next" value="https://kepekepe.dev/?sent=1#apply">
 						<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none;">
 						<div class="step-1">
 							<div class="field"><label for="f-name">Your name</label><input id="f-name" name="Name" autocomplete="name" required placeholder="Jane Smith"></div>
 							<div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
-							<button class="cta" type="button" data-next>Get the free weekly email<small>Next: one quick question</small></button>
+							<button class="cta" type="button" data-next>Get my free audit<small>Next: two quick questions</small></button>
 						</div>
 						<div class="step-2">
-							<div class="field"><label for="f-type">What do you do?</label>
-								<select id="f-type" name="Role" required>
+							<div class="field"><label for="f-type">How many people work in your business?</label>
+								<select id="f-type" name="Team size" required>
 									<option value="">Choose one</option>
-									<option>I run a service business</option>
-									<option>I run an agency</option>
-									<option>I run operations for a business</option>
-									<option>I build software</option>
-									<option>Just curious</option>
+									<option>Just me</option>
+									<option>2 to 10</option>
+									<option>11 to 50</option>
+									<option>More than 50</option>
 								</select></div>
-							<div class="field"><label for="f-brief">Which job eats most of your week? <span class="opt">(optional)</span></label><textarea id="f-brief" name="Biggest time sink" placeholder="For example: chasing invoices, or copying enquiries into a spreadsheet."></textarea></div>
-							<button class="cta" type="submit">Send me the emails<small>Reply &ldquo;stop&rdquo; any time to leave</small></button>
+							<div class="field"><label for="f-brief">What does your business do, and which jobs eat your week?</label><textarea id="f-brief" name="Business and time sinks" required placeholder="For example: we fit kitchens. We spend hours chasing invoices and copying enquiries into a spreadsheet."></textarea></div>
+							<button class="cta" type="submit">Send my audit request<small>Your plan arrives within a week</small></button>
 							<button class="back" type="button" data-back>&larr; Back</button>
 						</div>
 					</form>
 					<div class="thanks" role="status">
-						<h2>You are in.</h2>
-						<p>Your first email arrives with the next issue.</p>
+						<h2>Got it.</h2>
+						<p>Your plan arrives within a week. Watch your inbox.</p>
 					</div>
 					<p class="alt">Roles, partnerships or speaking: <a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a></p>
 				</div>
@@ -454,25 +454,25 @@ footer a { color: var(--muted); }
 				<li class="row" style="--at: 0.44;"><span class="was"><span class="x-ico">&times;</span><s>Typing the same details twice</s></span><span class="arrow"></span><span class="now">Type it once, it shows up everywhere<span class="ok-ico">&#10003;</span></span></li>
 				<li class="row" style="--at: 0.61;"><span class="was"><span class="x-ico">&times;</span><s>Remembering to follow up</s></span><span class="arrow"></span><span class="now">Follow-ups sent for you<span class="ok-ico">&#10003;</span></span></li>
 			</ol>
-			<p class="ba-foot"><b>Each week, I take one job like these</b> and show you how to hand it over.</p>
+			<p class="ba-foot"><b>Your audit finds the jobs like these</b> in your business.</p>
 		</div>
 	</section>
 
-	<!-- ===== 4. What you get: exactly what is in each email ===== -->
+	<!-- ===== 4. How it works: the three steps of the audit, and what happens after ===== -->
 	<section data-sc-act="flow">
 		<div class="wrap">
-			<p class="kicker center">What you get</p>
-			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Every email gives you three things.</h2>
+			<p class="kicker center">How it works</p>
+			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Three steps. You choose the last one.</h2>
 			<div class="get" data-sc-in data-sc-stagger="100">
-				<div class="part" data-sc-tilt="5"><span class="num">01</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>The job</h3><p>One task businesses still do by hand.</p></div>
-				<div class="part" data-sc-tilt="5"><span class="num">02</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2.5 2.5 0 0 1 2.5 2.5v5"/></svg></span><h3>The fix</h3><p>The simple system that does it for you.</p></div>
-				<div class="part" data-sc-tilt="5"><span class="num">03</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><h3>The steps</h3><p>Exactly how to set it up, and keep it working.</p></div>
+				<div class="part" data-sc-tilt="5"><span class="num">01</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><h3>You tell me</h3><p>How your business runs, and what eats your week. Two minutes.</p></div>
+				<div class="part" data-sc-tilt="5"><span class="num">02</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg></span><h3>I find the busywork</h3><p>Within a week, you get a plan: 3 jobs, the hours they cost, and the fix for each.</p></div>
+				<div class="part" data-sc-tilt="5"><span class="num">03</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>You choose</h3><p>Fix it yourself with the plan. Or have my team at Build My System build it for you.</p></div>
 			</div>
 			<div class="terms-strip" data-sc-in>
 				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free</span>
-				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Once a week</span>
-				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plain words</span>
-				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No sales pitch</span>
+				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The plan is yours to keep</span>
+				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No call needed</span>
+				<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>4 audits a month</span>
 			</div>
 		</div>
 	</section>
@@ -497,7 +497,7 @@ footer a { color: var(--muted); }
 				</div>
 				<a class="award" href="https://forumonline.unam.edu.na/first-ai-start-up-pitch-empowers-innovative-entrepreneurs/" target="_blank" rel="noopener">
 					<picture><source type="image/avif" srcset="img/unam.avif"><img src="img/unam.webp" width="1200" height="900" alt="University of Namibia AI Tech Pitch Night winners poster, with Farai Kepekepe's team, Farm Fresh Bytes, in first place" loading="lazy"></picture>
-					<span class="cap"><span class="medal">1st</span><span><b>1st place, AI startup competition</b>University of Namibia, 2021.<span class="more"> I led the team and gave the pitch. Nine teams entered.</span> Read the article &rarr;</span></span>
+					<span class="early">Early to AI</span><span class="cap"><span class="medal">1st</span><span><b>Building with AI since before the current wave.</b>1st place, AI Startup Pitch Competition, University of Namibia, 2021.<span class="more"> I led the team and gave the pitch, before ChatGPT existed.</span> Read the article &rarr;</span></span>
 				</a>
 			</div>
 			<figure class="review" data-sc-in>
@@ -531,9 +531,9 @@ footer a { color: var(--muted); }
 		<div class="wrap">
 			<h2 class="center" data-sc-cue="0.08 4 0.03 0" data-sc-kinetic="words">Quick answers.</h2>
 			<div class="faq" data-sc-in data-sc-stagger="100">
-				<div class="qa"><h3>Is it really free?</h3><p>Yes. No card. No catch.</p></div>
-				<div class="qa"><h3>Do I need to be technical?</h3><p>No. Plain words and pictures.</p></div>
-				<div class="qa"><h3>Will you try to sell me something?</h3><p>No. The emails are the whole thing.</p></div>
+				<div class="qa"><h3>Is it really free?</h3><p>Yes. No card. The plan is yours, even if you never hire us.</p></div>
+				<div class="qa"><h3>Why is it free?</h3><p>Some people want the fixes built. That is how my team gets clients.</p></div>
+				<div class="qa"><h3>Do I need to be technical?</h3><p>No. The plan is in plain words.</p></div>
 			</div>
 		</div>
 	</section>
@@ -541,9 +541,9 @@ footer a { color: var(--muted); }
 	<!-- ===== 7. Close ===== -->
 	<section class="close" data-sc-act="flow">
 		<div class="wrap">
-			<h2 data-sc-cue="0.1 4 0.03 0" data-sc-kinetic="words">Busywork costs you money every week.</h2>
-			<p>Get one job off your plate each week. Free.</p>
-			<a class="cta" href="#apply" data-sc-magnet="0.3">Get the free weekly email<small>Two short steps, under a minute</small></a>
+			<h2 data-sc-cue="0.1 4 0.03 0" data-sc-kinetic="words">Find out what busywork is costing you.</h2>
+			<p>Free. Plan within a week. 4 audits a month.</p>
+			<a class="cta" href="#apply" data-sc-magnet="0.3">Get my free audit<small>Two short steps, under a minute</small></a>
 		</div>
 	</section>
 </main>
@@ -554,7 +554,7 @@ footer a { color: var(--muted); }
 		<nav aria-label="Contact and legal">
 			<a href="mailto:farai@kepekepe.dev">farai@kepekepe.dev</a>
 			<a href="about/">Full profile</a>
-			<a href="notes/">Past emails</a>
+			<a href="notes/">Notes</a>
 			<a href="https://www.linkedin.com/in/keps/" target="_blank" rel="noopener">LinkedIn</a>
 			<a href="privacy/">Privacy policy</a>
 			<a href="terms/">Terms</a>
