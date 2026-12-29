@@ -1,13 +1,13 @@
 # Farai Kepekepe
 
-> Software engineer in Bulawayo, Zimbabwe. Engineering and delivery lead at Build My System. Writes a free weekly email for business owners: one job their team still does by hand, the simple system that does it for them, and the exact steps. The reasoning: a business grows in only three ways (more customers, customers buying more or for longer, or keeping more of every sale); handing busywork to a computer is the third. Not taking on independent client projects; open to roles, partnerships, speaking and writing.
+> Software engineer in Bulawayo, Zimbabwe. Engineering and delivery lead at Build My System. Offers a free Busywork Audit for business owners: they describe how their business runs, and within a week he sends a plan with the 3 jobs a computer should be doing for them, the hours each costs, and the fix. Owners can fix it themselves or ask for the fixes to be built for them. Four audits a month. The reasoning: a business grows in only three ways (more customers, customers buying more or for longer, or keeping more of every sale); handing busywork to a computer is the third. Not taking on independent client projects; open to roles, partnerships, speaking and writing.
 
 Key facts:
 
 - Role: engineering and delivery lead at Build My System (Build Suite LLC, trading as Build with Jeremy and Build My System). Has worked with Build with Jeremy since July 2026.
 - Location: Bulawayo, Zimbabwe. Time zone: Central Africa Time (GMT+2).
 - Works on: AI agents, workflow automation (n8n), full-stack web applications (React, ASP.NET Core, SQL Server), and testing and reviewing AI-written code.
-- Each email has three parts: the job (a task done by hand), the fix (the simple system that does it), and the steps (how to set it up and keep it working). Free, weekly, plain words, no sales pitch.
+- Building with AI since before the current wave: led the winning team at the University of Namibia AI Startup Pitch Competition in 2021, before ChatGPT.
 - Approach: find the real problem, set the target and limits, build quickly with AI tools, check the result against how the business actually works, and stand behind it once live.
 - Recognition: 1st place, inaugural AI Startup Pitch Competition, University of Namibia, 2021 (led the team and gave the pitch; nine teams competed). 5.0 client rating on Upwork.
 - Contact: farai@kepekepe.dev, or LinkedIn: https://www.linkedin.com/in/keps/
@@ -16,8 +16,8 @@ Key facts:
 ## Pages
 
 - [Profile](https://kepekepe.dev/about/): full background, how he works, selected past builds with walkthrough videos, client review, recognition, contact.
-- [Past emails](https://kepekepe.dev/notes/): past weekly emails, one job and one fix each.
-- [Home](https://kepekepe.dev/): short visual summary and free sign-up for the weekly email.
+- [Notes](https://kepekepe.dev/notes/): notes on taking busywork off a business, one job and one fix each.
+- [Home](https://kepekepe.dev/): short visual summary and request form for the free Busywork Audit.
 
 ## Optional
 
